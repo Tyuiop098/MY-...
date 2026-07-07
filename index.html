@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0F0F1A;
+      --card: #1A1A2E;
+      --card2: #16213E;
+      --lavender: #C9B8FF;
+      --gold: #FFD580;
+      --text: #F0F0F5;
+      --muted: #8888AA;
+      --border: rgba(201,184,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: rgba(15,15,26,0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.15rem;
+      color: var(--lavender);
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); font-size: .875rem; text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--lavender); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -30%; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,184,255,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 2.5px solid var(--lavender);
+      object-fit: cover;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 0 40px rgba(201,184,255,0.25);
+    }
+    .avatar-placeholder {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 2.5px solid var(--lavender);
+      background: var(--card2);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.8rem;
+      font-size: 2.8rem;
+      box-shadow: 0 0 40px rgba(201,184,255,0.2);
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: .6rem;
+    }
+    .hero h1 span { color: var(--lavender); }
+    .hero-role {
+      color: var(--gold);
+      font-size: 1rem; font-weight: 500;
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero-bio {
+      color: var(--muted); max-width: 520px;
+      line-height: 1.75; font-size: .975rem;
+      margin-bottom: 2rem;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+    .tag {
+      background: rgba(201,184,255,0.10);
+      border: 1px solid var(--border);
+      color: var(--lavender);
+      padding: .35rem .85rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 500;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      padding: .72rem 1.8rem; border-radius: 10px;
+      font-weight: 600; font-size: .9rem; cursor: pointer;
+      text-decoration: none; transition: all .2s; border: none;
+    }
+    .btn-primary {
+      background: var(--lavender); color: #0F0F1A;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,184,255,0.3); }
+    .btn-outline {
+      background: transparent; color: var(--lavender);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--lavender); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700; letter-spacing: -0.03em;
+      margin-bottom: .6rem;
+    }
+    .section-sub { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-bottom: 2.8rem; }
+
+    /* ── LOADING SPINNER ── */
+    .loading {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 1rem; padding: 3rem; color: var(--muted); font-size: .9rem;
+    }
+    .spinner {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid var(--border);
+      border-top-color: var(--lavender);
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── CERTIFICATES GRID ── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Flip card */
+    .flip-card {
+      height: 200px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform .55s cubic-bezier(.4,0,.2,1);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-inner,
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-front, .flip-back {
+      position: absolute; inset: 0;
+      border-radius: 14px;
+      backface-visibility: hidden;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+    }
+    .flip-front {
+      background: var(--card);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+    }
+    .flip-front::after {
+      content: '';
+      position: absolute; top: -60%; left: -40%;
+      width: 200%; height: 200%;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform .6s;
+    }
+    .flip-card:hover .flip-front::after { transform: translateX(100%); }
+
+    .flip-back {
+      background: var(--card2);
+      transform: rotateY(180deg);
+      display: flex; flex-direction: column; justify-content: center; gap: .6rem;
+    }
+
+    .cert-category {
+      font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cert-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 600; line-height: 1.3;
+      margin: .35rem 0;
+    }
+    .cert-issuer { color: var(--muted); font-size: .8rem; }
+    .cert-year {
+      font-size: .75rem; color: var(--lavender);
+      background: rgba(201,184,255,0.1); padding: .2rem .6rem;
+      border-radius: 6px; align-self: flex-start;
+    }
+    .cert-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+    .cert-link {
+      font-size: .8rem; color: var(--lavender); font-weight: 600;
+      text-decoration: none; margin-top: auto;
+      display: flex; align-items: center; gap: .3rem;
+    }
+    .cert-link:hover { text-decoration: underline; }
+
+    /* ── INFO CARDS ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem; margin-bottom: 2rem;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem;
+    }
+    .info-card .ic-label { font-size: .7rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; }
+    .info-card .ic-value { font-weight: 600; font-size: .95rem; color: var(--text); word-break: break-word; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+    }
+    .contact-btn {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .75rem 1.4rem; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: .875rem; font-weight: 500;
+      text-decoration: none; transition: all .2s;
+    }
+    .contact-btn:hover {
+      border-color: var(--lavender);
+      background: rgba(201,184,255,0.07);
+      transform: translateY(-1px);
+    }
+    .contact-btn svg { color: var(--lavender); }
+
+    /* ── INTERESTS ── */
+    .interest-list {
+      display: flex; flex-wrap: wrap; gap: .65rem;
+    }
+    .interest-chip {
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 10px; padding: .5rem 1rem;
+      font-size: .85rem; color: var(--text); font-weight: 400;
+      display: flex; align-items: center; gap: .4rem;
+    }
+
+    /* ── SETUP BANNER ── */
+    .setup-banner {
+      background: rgba(255,213,128,0.08); border: 1px solid rgba(255,213,128,0.25);
+      border-radius: 14px; padding: 1.5rem 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .setup-banner h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--gold); margin-bottom: .5rem; font-size: 1rem;
+    }
+    .setup-banner p { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .setup-banner code {
+      background: rgba(0,0,0,0.3); padding: .15rem .5rem;
+      border-radius: 5px; font-size: .8rem; color: var(--lavender);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2.5rem;
+      color: var(--muted); font-size: .8rem;
+    }
+
+    /* ── ERROR STATE ── */
+    .error-box {
+      background: rgba(255,80,80,0.07); border: 1px solid rgba(255,80,80,0.2);
+      border-radius: 12px; padding: 1.2rem 1.6rem;
+      color: #FF8A8A; font-size: .875rem;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo" id="navName">Portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#about">เกี่ยวกับ</a></li>
+      <li><a href="#certificates">เกียรติบัตร</a></li>
+      <li><a href="#interests">ความสนใจ</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="avatar-placeholder" id="heroAvatar">🧑</div>
+    <p class="hero-role" id="heroRole">Loading…</p>
+    <h1 id="heroName"><span>—</span></h1>
+    <p class="hero-bio" id="heroBio"></p>
+    <div class="hero-tags" id="heroTags"></div>
+    <div class="hero-cta">
+      <a href="#certificates" class="btn btn-primary">ดูเกียรติบัตร</a>
+      <a href="#contact" class="btn btn-outline">ติดต่อฉัน</a>
+    </div>
+  </div>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates">
+    <p class="section-label">Certificates &amp; Achievements</p>
+    <h2 class="section-title">เกียรติบัตร &amp; รางวัล</h2>
+    <p class="section-sub">คลิกที่การ์ดเพื่อดูรายละเอียด</p>
+    <div id="certContainer">
+      <div class="loading"><div class="spinner"></div>กำลังโหลดข้อมูล…</div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <p class="section-label">Interests &amp; Hobbies</p>
+    <h2 class="section-title">สิ่งที่ชอบ</h2>
+    <p class="section-sub">สิ่งที่หลงรัก ใช้เวลาว่าง และแรงบันดาลใจ</p>
+    <div class="interest-list" id="interestList">
+      <div class="loading"><div class="spinner"></div>กำลังโหลด…</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">ติดต่อฉัน</h2>
+    <p class="section-sub">หาฉันเจอได้ที่นี่</p>
+    <div class="contact-grid" id="contactGrid">
+      <div class="loading"><div class="spinner"></div>กำลังโหลด…</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built with GitHub · Vercel · Google Sheets</p>
+    <p style="margin-top:.4rem;opacity:.5">© <span id="year"></span></p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ─────────────────────────────────────────────
+    //  CONFIG — แก้ตรงนี้เท่านั้น
+    // ─────────────────────────────────────────────
+    const SHEET_ID = 'YOUR_GOOGLE_SHEET_ID';   // ← ใส่ Sheet ID ของคุณ
+    const API_KEY  = 'YOUR_GOOGLE_API_KEY';    // ← ใส่ Google API Key
+
+    // ชื่อ tab (sheet) ใน Spreadsheet
+    const TABS = {
+      profile:      'Profile',
+      certificates: 'Certificates',
+      interests:    'Interests',
+      contacts:     'Contacts',
+    };
+    // ─────────────────────────────────────────────
+
+    const BASE = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values`;
+
+    async function fetchSheet(tab) {
+      const r = await fetch(`${BASE}/${tab}?key=${API_KEY}`);
+      if (!r.ok) throw new Error(`Sheet "${tab}" fetch failed: ${r.status}`);
+      const d = await r.json();
+      // แปลง rows เป็น array of objects โดยใช้ row แรกเป็น header
+      const [header, ...rows] = d.values || [];
+      return rows.map(row => Object.fromEntries(header.map((h, i) => [h, row[i] || ''])));
+    }
+
+    // ── PROFILE ─────────────────────────────────
+    async function loadProfile() {
+      const rows = await fetchSheet(TABS.profile);
+      const p = Object.fromEntries(rows.map(r => [r.key, r.value]));
+
+      document.getElementById('navName').textContent  = p.name || 'Portfolio';
+      document.getElementById('heroName').innerHTML   = `<span>${p.name || 'ชื่อของคุณ'}</span>`;
+      document.getElementById('heroRole').textContent = p.role || '';
+      document.getElementById('heroBio').textContent  = p.bio  || '';
+
+      if (p.avatar_url) {
+        const img = document.createElement('img');
+        img.src = p.avatar_url; img.className = 'hero-avatar'; img.alt = p.name;
+        document.getElementById('heroAvatar').replaceWith(img);
+      } else {
+        document.getElementById('heroAvatar').textContent = p.avatar_emoji || '🧑';
+      }
+
+      // Skills tags
+      if (p.skills) {
+        const wrap = document.getElementById('heroTags');
+        wrap.innerHTML = '';
+        p.skills.split(',').forEach(s => {
+          const t = document.createElement('span');
+          t.className = 'tag'; t.textContent = s.trim(); wrap.appendChild(t);
+        });
+      }
+    }
+
+    // ── CERTIFICATES ────────────────────────────
+    async function loadCertificates() {
+      const certs = await fetchSheet(TABS.certificates);
+      const grid = document.createElement('div');
+      grid.className = 'cert-grid';
+
+      if (!certs.length) {
+        grid.innerHTML = '<p style="color:var(--muted)">ยังไม่มีเกียรติบัตร</p>';
+      }
+
+      certs.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'flip-card';
+        card.innerHTML = `
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div>
+                <div class="cert-category">${c.category || 'Certificate'}</div>
+                <div class="cert-name">${c.name}</div>
+                <div class="cert-issuer">${c.issuer || ''}</div>
+              </div>
+              <span class="cert-year">${c.year || ''}</span>
+            </div>
+            <div class="flip-back">
+              <div class="cert-category">${c.category || 'Certificate'}</div>
+              <div class="cert-name">${c.name}</div>
+              <p class="cert-desc">${c.description || 'ไม่มีรายละเอียด'}</p>
+              ${c.link ? `<a class="cert-link" href="${c.link}" target="_blank" rel="noopener">ดูเกียรติบัตร ↗</a>` : ''}
+            </div>
+          </div>`;
+        // touch toggle for mobile
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+        grid.appendChild(card);
+      });
+
+      document.getElementById('certContainer').replaceWith(grid);
+    }
+
+    // ── INTERESTS ───────────────────────────────
+    async function loadInterests() {
+      const rows = await fetchSheet(TABS.interests);
+      const list = document.getElementById('interestList');
+      list.innerHTML = '';
+      rows.forEach(r => {
+        const chip = document.createElement('div');
+        chip.className = 'interest-chip';
+        chip.innerHTML = `${r.emoji ? `<span>${r.emoji}</span>` : ''}${r.interest}`;
+        list.appendChild(chip);
+      });
+    }
+
+    // ── CONTACTS ────────────────────────────────
+    const CONTACT_ICONS = {
+      email:     `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+      github:    `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77A5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`,
+      linkedin:  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
+      instagram: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+      facebook:  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
+      twitter:   `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>`,
+      website:   `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+    };
+
+    async function loadContacts() {
+      const rows = await fetchSheet(TABS.contacts);
+      const grid = document.getElementById('contactGrid');
+      grid.innerHTML = '';
+      rows.forEach(r => {
+        const a = document.createElement('a');
+        a.className = 'contact-btn';
+        a.href = r.url || '#'; a.target = '_blank'; a.rel = 'noopener';
+        const icon = CONTACT_ICONS[r.type?.toLowerCase()] || CONTACT_ICONS.website;
+        a.innerHTML = `${icon} ${r.label || r.type}`;
+        grid.appendChild(a);
+      });
+    }
+
+    // ── MAIN ────────────────────────────────────
+    const isConfigured = SHEET_ID !== 'YOUR_GOOGLE_SHEET_ID';
+
+    if (!isConfigured) {
+      // Show demo mode with sample data
+      renderDemo();
+    } else {
+      Promise.allSettled([
+        loadProfile(),
+        loadCertificates(),
+        loadInterests(),
+        loadContacts(),
+      ]).then(results => {
+        results.forEach((r, i) => {
+          if (r.status === 'rejected') console.error('Load error:', r.reason);
+        });
+      });
+    }
+
+    function renderDemo() {
+      // Profile
+      document.getElementById('navName').textContent = 'ชื่อของคุณ';
+      document.getElementById('heroName').innerHTML  = '<span>ชื่อของคุณ</span>';
+      document.getElementById('heroRole').textContent = 'นักเรียน / นักพัฒนา / นักออกแบบ';
+      document.getElementById('heroBio').textContent  = 'นี่คือ Demo — เชื่อม Google Sheets แล้วข้อมูลจะโหลดอัตโนมัติ ✨';
+      document.getElementById('heroAvatar').textContent = '🧑‍💻';
+
+      const tags = ['Python', 'Design', 'Music', 'React'];
+      const tw = document.getElementById('heroTags');
+      tw.innerHTML = '';
+      tags.forEach(t => { const s = document.createElement('span'); s.className='tag'; s.textContent=t; tw.appendChild(s); });
+
+      // Demo banner
+      const banner = document.createElement('div');
+      banner.className = 'setup-banner';
+      banner.innerHTML = `
+        <h3>⚙️ วิธีตั้งค่า Google Sheets</h3>
+        <p>1. สร้าง Google Spreadsheet มี 4 sheet: <code>Profile</code>, <code>Certificates</code>, <code>Interests</code>, <code>Contacts</code><br/>
+        2. เปิด Google Sheets API ใน <a href="https://console.cloud.google.com" target="_blank" style="color:var(--lavender)">Google Cloud Console</a><br/>
+        3. สร้าง API Key แล้วใส่ใน <code>index.html</code> ตัวแปร <code>SHEET_ID</code> และ <code>API_KEY</code><br/>
+        4. แชร์ Sheet เป็น "Anyone with the link can view"<br/>
+        5. Push ขึ้น GitHub แล้ว deploy บน Vercel</p>`;
+
+      document.getElementById('certContainer').innerHTML = '';
+      document.getElementById('certContainer').appendChild(banner);
+
+      // Demo certificates
+      const demoGrid = document.createElement('div');
+      demoGrid.className = 'cert-grid';
+      const demoCerts = [
+        { category:'Academic', name:'เกียรติบัตรเรียนดี', issuer:'โรงเรียน', year:'2567', description:'รางวัลนักเรียนดีเด่น ประจำปีการศึกษา 2567' },
+        { category:'Competition', name:'รางวัลชนะเลิศ Hackathon', issuer:'มหาวิทยาลัย', year:'2566', description:'ชนะเลิศการแข่งขันพัฒนา App ระดับประเทศ' },
+        { category:'Online Course', name:'Python for Data Science', issuer:'Coursera', year:'2567', description:'หลักสูตรวิเคราะห์ข้อมูลด้วย Python ครบ 40 ชั่วโมง', link:'#' },
+      ];
+      demoCerts.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'flip-card';
+        card.innerHTML = `<div class="flip-inner">
+          <div class="flip-front"><div><div class="cert-category">${c.category}</div><div class="cert-name">${c.name}</div><div class="cert-issuer">${c.issuer}</div></div><span class="cert-year">${c.year}</span></div>
+          <div class="flip-back"><div class="cert-category">${c.category}</div><div class="cert-name">${c.name}</div><p class="cert-desc">${c.description}</p>${c.link?`<a class="cert-link" href="${c.link}" target="_blank">ดูเกียรติบัตร ↗</a>`:''}</div>
+        </div>`;
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+        demoGrid.appendChild(card);
+      });
+      document.getElementById('certContainer').appendChild(demoGrid);
+
+      // Interests
+      const interests = [
+        {emoji:'🎵',text:'ดนตรี'},{emoji:'📚',text:'อ่านหนังสือ'},{emoji:'💻',text:'เขียนโค้ด'},
+        {emoji:'🎨',text:'ออกแบบ'},{emoji:'🏃',text:'วิ่ง'},{emoji:'🍜',text:'ทำอาหาร'},
+        {emoji:'📷',text:'ถ่ายภาพ'},{emoji:'🎮',text:'เล่นเกม'},
+      ];
+      const il = document.getElementById('interestList'); il.innerHTML='';
+      interests.forEach(i => {
+        const c=document.createElement('div'); c.className='interest-chip';
+        c.innerHTML=`<span>${i.emoji}</span>${i.text}`; il.appendChild(c);
+      });
+
+      // Contacts
+      const contacts = [
+        {type:'email',label:'อีเมล',url:'mailto:you@example.com'},
+        {type:'github',label:'GitHub',url:'https://github.com'},
+        {type:'instagram',label:'Instagram',url:'https://instagram.com'},
+        {type:'linkedin',label:'LinkedIn',url:'https://linkedin.com'},
+      ];
+      const cg = document.getElementById('contactGrid'); cg.innerHTML='';
+      contacts.forEach(r => {
+        const a=document.createElement('a'); a.className='contact-btn';
+        a.href=r.url; a.target='_blank'; a.rel='noopener';
+        const icon = CONTACT_ICONS[r.type] || CONTACT_ICONS.website;
+        a.innerHTML=`${icon} ${r.label}`; cg.appendChild(a);
+      });
+    }
+  </script>
+</body>
+</html>
